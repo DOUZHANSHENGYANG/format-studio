@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# 格式工坊 (Format Studio)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一款 Windows 绿色便携桌面应用，支持多种格式的文本格式化。
 
-Currently, two official plugins are available:
+基于 **Tauri v2** + **React** + **TypeScript** 构建。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 支持的格式
 
-## React Compiler
+JSON、XML、SQL、YAML、TOML、CSV、HTML、CSS、JavaScript、TypeScript、Markdown、纯文本
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 功能特性
 
-## Expanding the ESLint configuration
+- 真正的 AST 级格式化（基于 Prettier、sql-formatter、js-yaml 等成熟库）
+- Claude 设计系统（暖色调美学）
+- 自定义窗口标题栏（无系统默认边框）
+- 暗色/亮色主题切换
+- 中文/英文界面切换
+- 绿色便携（数据存储在 exe 同级目录）
+- 文件拖拽打开 + 保存
+- 剪贴板集成
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 开发
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm tauri dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 构建
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm tauri build
 ```
+
+产物在 `src-tauri/target/release/bundle/` 目录下。
+
+## 下载
+
+前往 [Releases](https://github.com/DOUZHANSHENGYANG/format-studio/releases) 页面下载最新版本：
+
+- `Format Studio_0.1.0_x64-setup.exe` — NSIS 安装包（推荐普通用户使用）
+- `Format Studio_0.1.0_portable.exe` — 绿色便携版（放到任意文件夹直接运行，免安装）
+
+## 协议
+
+MIT License
