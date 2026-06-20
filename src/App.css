@@ -1,0 +1,44 @@
+.app-window {
+  max-width: 1200px;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--surface);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-whisper);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-content {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 800px) {
+  .app-window {
+    border-radius: var(--radius-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-window {
+    border-radius: var(--radius-lg);
+  }
+}

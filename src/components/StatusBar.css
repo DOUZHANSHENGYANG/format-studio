@@ -1,0 +1,17 @@
+.status-bar {
+  padding: 10px 24px;
+  font-size: 12px;
+  color: var(--tertiary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-body);
+}
+
+@media (max-width: 800px) {
+  .status-bar {
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+}
